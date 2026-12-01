@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - Dockerfile.vaapi
-      - requirements.txt
+      - uv.lock
       - pyproject.toml
       - unifi/**
       - deploy/ai-sidecar/**
@@ -30,7 +30,7 @@ jobs:
         run: |
           docker run --rm --entrypoint /bin/sh unifi-cam-proxy:check -ec '
             python3 -c "from unifi.cams.rtsp import RTSPCam"
-            python3 -m pip check
+            uv pip check
             node --version
             node --check /opt/ai-sidecar/index.mjs
             cd /opt/ai-sidecar
