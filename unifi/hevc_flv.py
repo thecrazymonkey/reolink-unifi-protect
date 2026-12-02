@@ -276,7 +276,12 @@ def main() -> None:
         if kind == TAG_VIDEO:
             bodies = transform_video(body, state)
             ts = smooth_ts(int.from_bytes(header[7:8] + header[4:7], "big"), state)
-            header = header[:4] + ts.to_bytes(4, "big")[1:] + ts.to_bytes(4, "big")[:1] + header[8:]
+            header = (
+                header[:4]
+                + ts.to_bytes(4, "big")[1:]
+                + ts.to_bytes(4, "big")[:1]
+                + header[8:]
+            )
         elif kind == TAG_SCRIPT:
             bodies = [replace_metadata(body, channel)]
         else:
