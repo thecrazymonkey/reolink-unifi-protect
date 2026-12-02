@@ -379,7 +379,9 @@ class RTSPCam(UnifiCamBase):
 
             async def on_motion(active: bool) -> None:
                 self.logger.info(f"ONVIF motion {'start' if active else 'stop'}")
-                await (self.trigger_motion_start if active else self.trigger_motion_stop)()
+                await (
+                    self.trigger_motion_start if active else self.trigger_motion_stop
+                )()
 
             self._onvif_task = asyncio.create_task(
                 watch(

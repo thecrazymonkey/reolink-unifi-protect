@@ -160,7 +160,9 @@ async def test_push_retries_forever_with_capped_backoff(cam, monkeypatch):
         await task
 
 
-async def test_push_reconnects_when_events_stop_but_session_looks_alive(cam, monkeypatch):
+async def test_push_reconnects_when_events_stop_but_session_looks_alive(
+    cam, monkeypatch
+):
     # 2026-11-15 07:00Z: the library lost the subscription, failed to re-establish it
     # and still reported session_active, so the proxy sat deaf until restarted.
     log = _fake_reolink(monkeypatch, fail_logins=0, events_active=False)

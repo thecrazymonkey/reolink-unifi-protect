@@ -24,18 +24,18 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Set up Python
-      uses: actions/setup-python@v5
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v6
       with:
+        version: "0.13.9"
         python-version: ${{ matrix.python }}
-        cache: pip
-        cache-dependency-path: pyproject.toml
+        enable-cache: true
 
     - name: Install dependencies
-      run: pip install -e .[test]
+      run: uv sync --frozen --extra test
 
     - name: Lint with pre-commit
-      run: pre-commit run --all-files
+      run: uv run --frozen pre-commit run --all-files
 
     - name: Test
-      run: pytest -q
+      run: uv run --frozen pytest -q
